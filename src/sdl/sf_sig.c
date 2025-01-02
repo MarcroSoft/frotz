@@ -26,7 +26,7 @@
 
 #include "sf_frotz.h"
 
-#ifdef WIN32
+#ifdef _WIN32
 
 static void resethandlers(void)
 {

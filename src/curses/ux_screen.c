@@ -182,6 +182,7 @@ void unix_resize_display(void)
 } /* unix_redraw_display */
 
 
+#ifndef _WIN32
 /**
  * Suspend ourselves.  Save the screen and raise SIGTSTP.
  * Upon continuing restore the screen as in unix_resize_display; the terminal
@@ -193,6 +194,7 @@ void unix_suspend_program(void)
 	raise(SIGTSTP);
 	resize_restore_screen();
 } /* unix_suspend_program */
+#endif
 
 
 /**
