@@ -95,7 +95,7 @@ typedef int bool;
 
 
 /* MSDOS and derived systems use a backslash for path separator */
-#if defined(MSDOS_16BIT) || defined(WIN32) || defined(_WIN32) || defined(WIN64) || defined(_WIN64) || defined (__CYGWIN__)
+#if defined(MSDOS_16BIT) || defined(_WIN32) || defined (__CYGWIN__)
 #define PATH_SEPARATOR '\\'
 #else
 #define PATH_SEPARATOR '/'

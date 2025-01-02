@@ -547,7 +547,7 @@ void sf_setdialog(void)
 #include <stdarg.h>
 #include <stdio.h>
 #include <string.h>
-#ifdef WIN32
+#ifdef _WIN32
 #define strcasecmp stricmp
 #else
 #include <strings.h>
@@ -688,7 +688,7 @@ STATIC ENTRY *dodir(char *dirname, char *pattern, char *resdir, int size,
 		return NULL;
 	resdend = resdir + strlen(resdir);
 
-#ifdef WIN32
+#ifdef _WIN32
 	n = strlen(resdir);
 	if (n > 2 && (resdir[n - 2] != ':'))
 		resdir[n - 1] = 0;

@@ -266,7 +266,7 @@ static void memJPEGInit(j_decompress_ptr UNUSED (unused))
 } /* memJPEGInit */
 
 
-static int memJPEGFillInput(j_decompress_ptr UNUSED (unused))
+static boolean memJPEGFillInput(j_decompress_ptr UNUSED (unused))
 {
 	return 0;
 } /* memJPEGFillInput */
