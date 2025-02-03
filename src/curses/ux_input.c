@@ -31,7 +31,9 @@
 
 #include <errno.h>
 #include <sys/time.h>
+#ifndef _WIN32
 #include <sys/select.h>
+#endif
 
 #include "ux_defines.h"
 
@@ -103,6 +105,7 @@ static void unix_set_global_timeout(int timeout)
 } /* unix_set_global_timeout */
 
 
+#ifndef _WIN32
 /*
  * Time left until input timeout.  Return whether an input timeout
  * is in effect and it it is, set diff to the time left until the
@@ -126,6 +129,7 @@ static bool timeout_left(struct timeval *diff)
 		diff->tv_sec = diff->tv_usec = 0;
 	return true;
 } /* timeout_left */
+#endif
 
 
 /*
@@ -172,21 +176,27 @@ static int unix_read_char(int extkeys)
 
 #ifdef USE_UTF8
 	wint_t c;
+	int ret;
 #else
 	int c;
 #endif
+#ifndef _WIN32
 	int sel, fd = fileno(stdin);
 	fd_set rsel;
 	struct timeval tval, *t_left, maxwait;
+#endif
 
 
 	while(1) {
+#ifndef _WIN32
 		/* Wait with select so that we get interrupted on SIGWINCH. */
         	FD_ZERO(&rsel);
 		FD_SET(fd, &rsel);
+#endif
 		os_tick();
 		refresh();
 
+#ifndef _WIN32
 		/*
 		 * If the timeout is 0, we still want to call os_tick
 		 * periodically.
@@ -227,10 +237,11 @@ static int unix_read_char(int extkeys)
 				continue;
             		return ZC_TIME_OUT;
         	}
+#endif
 
 		timeout(0);
 #ifdef USE_UTF8
-		sel = get_wch(&c);
+		ret = get_wch(&c);
 #else
 		c = getch();
 #endif
@@ -242,7 +253,7 @@ static int unix_read_char(int extkeys)
 
 		/* ...and the other 2% makes up 98% of the code. :( */
 #ifdef USE_UTF8
-		if (sel != KEY_CODE_YES && c >= ZC_LATIN1_MIN) {
+		if (ret != KEY_CODE_YES && c >= ZC_LATIN1_MIN) {
 			if (c > 0xffff) continue;
 			return c;
 		}
@@ -385,9 +396,11 @@ static int unix_read_char(int extkeys)
 		case MOD_CTRL ^ 'W': c = ZC_DEL_WORD; break;
 
 		/* In raw mode we need to take care of this as well. */
+#ifndef _WIN32
 		case MOD_CTRL ^ 'Z':
 			unix_suspend_program();
 			continue;
+#endif
 
 		/* use ^Q to immediately exit. */
 		case MOD_CTRL ^ 'Q': os_quit(EXIT_SUCCESS);

@@ -42,7 +42,7 @@
 #include <curses.h>
 #endif
 
-#ifndef WIN32
+#ifndef _WIN32
 #include <termios.h>
 #endif
 
@@ -58,7 +58,9 @@ extern z_header_t z_header;
 
 volatile sig_atomic_t terminal_resized = 0;
 
+#ifndef _WIN32
 static void sigwinch_handler(int);
+#endif
 static void parse_options(int argc, char **argv);
 
 #define INFORMATION "\
@@ -93,7 +95,6 @@ char semi_stripped_story_name[FILENAME_MAX+1];
 
 extern u_setup_t u_setup;
 
-/* static void sigwinch_handler(int); */
 static void sigint_handler(int);
 /* static void redraw(void); */
 
@@ -224,14 +225,14 @@ void os_process_arguments (int argc, char *argv[])
 
 	zoptarg = NULL;
 
-#if !defined(WIN32) && !defined(__HAIKU__)
+#if !defined(_WIN32) && !defined(__HAIKU__)
 	if ((getuid() == 0) || (geteuid() == 0)) {
 		printf("I won't run as root!\n");
 		os_quit(EXIT_FAILURE);
 	}
 #endif
 
-#ifdef WIN32
+#ifdef _WIN32
 #define HOMEDIR "USERPROFILE"
 #else
 #define HOMEDIR "HOME"
@@ -254,17 +255,21 @@ void os_process_arguments (int argc, char *argv[])
  */
 
 
+#ifndef _WIN32
 /*	if (signal(SIGWINCH, SIG_IGN) != SIG_IGN) */
 	signal(SIGWINCH, sigwinch_handler);
+#endif
 
 	if (signal(SIGINT, SIG_IGN) != SIG_IGN)
 		signal(SIGINT, sigint_handler);
 
+#ifndef _WIN32
 	if (signal(SIGTTIN, SIG_IGN) != SIG_IGN)
 		signal(SIGTTIN, SIG_IGN);
 
 	if (signal(SIGTTOU, SIG_IGN) != SIG_IGN)
 		signal(SIGTTOU, SIG_IGN);
+#endif
 
 	/* First check for a "$HOME/.frotzrc". */
 	/* If not found, look for CONFIG_DIR/frotz.conf */
@@ -482,8 +487,10 @@ void os_init_screen (void)
 	setlocale(LC_ALL, "");
 #endif
 
+#ifndef _WIN32
 	if (getenv("ESCDELAY") == NULL)
 		setenv("ESCDELAY", "50", 1);
+#endif
 
 	if (initscr() == NULL) {    /* Set up curses */
 		os_fatal("Unable to initialize curses. Maybe your $TERM setting is bad.");
@@ -1148,6 +1155,7 @@ static int geterrmode(char *value)
 } /* geterrmode */
 
 
+#ifndef _WIN32
 /*
  * sigwinch_handler
  *
@@ -1161,7 +1169,7 @@ static void sigwinch_handler(int UNUSED(sig))
 	terminal_resized = 1;
 	signal(SIGWINCH, sigwinch_handler);
 } /* sigwinch_handler */
-
+#endif
 
 /*
  * sigint_handler

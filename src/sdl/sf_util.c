@@ -31,15 +31,8 @@
 
 #include <SDL.h>
 #include <zlib.h>
-
-#ifdef __WIN32__
-#include <io.h>
-#endif
-
-#ifdef UNIX
 #include <unistd.h>
 #include <getopt.h>
-#endif
 
 extern f_setup_t f_setup;
 
@@ -526,7 +519,7 @@ void os_process_arguments(int argc, char *argv[])
 } /* os_process_arguments */
 
 
-#ifdef WIN32
+#ifdef _WIN32
 #include <windows.h>
 #else
 #include <time.h>
@@ -539,7 +532,7 @@ void sf_sleep(int msecs)
 } /* sf_sleep */
 
 
-#ifdef WIN32
+#ifdef _WIN32
 zlong sf_ticks(void)
 {
 	return (GetTickCount());
@@ -1189,21 +1182,3 @@ static int getcolor(char *value)
 
 	return -1;
 } /* getcolor */
-
-
-/************************/
-
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <time.h>
-#include <sys/stat.h>
-#ifdef WIN32
-#include <windows.h>
-#else
-#include <unistd.h>
-#endif
-
-#ifndef WIN32
-#define _stat stat
-#endif

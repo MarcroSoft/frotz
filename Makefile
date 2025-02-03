@@ -6,7 +6,7 @@
 #CC = clang
 
 # Enable compiler warnings. This is an absolute minimum.
-CFLAGS += -Wall -std=c99 -O3 #-Wextra
+CFLAGS += -Wall -std=gnu99 -O3 #-Wextra
 
 # Define your optimization flags.
 #
@@ -140,16 +140,9 @@ X11_LDFLAGS_DEF = -lXt -lX11 -lpng16 -ljpeg -lz -lm
 # Under normal circumstances, nothing in this section should be changed.
 #########################################################################
 
-# Windows - don't build
-ifeq ($(OS),Windows_NT)
-$(error Compilation on Windows not supported)
-endif
-
 # Determine what system we are on.
 RANLIB ?= $(shell which ranlib)
 AR ?= $(shell which ar)
-# For now, assume !windows == unix.
-OS_TYPE ?= unix
 UNAME_S := $(shell uname -s)
 
 ifeq ($(MAKECMDGOALS),tops20)
@@ -636,12 +629,12 @@ ifeq ($(EXPORT_TYPE), tops20)
 	@echo "#define NO_BLORB" >> $@
 else
 
-ifdef MACOS
-	@echo "#define MACOS" >> $@
+ifeq ($(OS),Windows_NT)
+	@echo "#define NO_STRNDUP" >> $@
 endif
 
-ifeq ($(OS_TYPE), unix)
-	@echo "#define UNIX" >> $@
+ifdef MACOS
+	@echo "#define MACOS" >> $@
 endif
 endif
 endif

@@ -29,7 +29,11 @@
 #include <stdlib.h>
 #include <string.h>
 #include <assert.h>
+#ifdef _WIN32
+#define NO_PREAD
+#else
 #include <unistd.h> /* pread */
+#endif
 
 #include "ux_defines.h"
 
@@ -123,7 +127,9 @@ typedef struct {
 	FILE    *file;
 	size_t   base_offset;
 	size_t   len;
+#ifndef NO_PREAD
 	size_t   pos;
+#endif
 } file_reader_t;
 
 typedef struct {
@@ -529,13 +535,19 @@ mem_snd_read(void *ptr_, sf_count_t size, void* datasource)
 	size_t read_total = 0;
 	ssize_t did_read = 0;
 	while (to_read > 0) {
+#ifndef NO_PREAD
 		did_read = pread(fileno(fr->file), ptr, size, fr->pos+fr->base_offset);
+#else
+		did_read = fread(ptr, 1, size, fr->file);
+#endif
 		if (did_read < 0)
 			return did_read;
 		else if (did_read == 0)
 			return read_total;
-		read_total += did_read;
+#ifndef NO_PREAD
 		fr->pos    += did_read;
+#endif
+		read_total += did_read;
 		ptr        += did_read;
 		to_read    -= did_read;
 	}
@@ -557,7 +569,11 @@ mem_snd_seek(sf_count_t offset, int whence, void *datasource) {
 		pos = fr->len-1;
 	if (pos < 0)
 		pos = 0;
+#ifndef NO_PREAD
 	fr->pos = pos;
+#else
+	fseek(fr->file, fr->base_offset + pos, SEEK_SET);
+#endif
 
 	return 0;
 } /* mem_snd_seek */
@@ -566,7 +582,11 @@ mem_snd_seek(sf_count_t offset, int whence, void *datasource) {
 static long
 mem_tell(void *datasource) {
 	file_reader_t *fr = (file_reader_t*)datasource;
+#ifndef NO_PREAD
 	return fr->pos;
+#else
+	return ftello(fr->file) - fr->base_offset;
+#endif
 } /* mem_tell */
 
 
@@ -594,7 +614,9 @@ load_aiff(FILE *fp, long startpos, long length, int id, float volume, int repeat
 
 	fseek(fp, startpos, SEEK_SET);
 	aiff->freader.file        = fp;
+#ifndef NO_PREAD
 	aiff->freader.pos         = 0;
+#endif
 	aiff->freader.len         = length;
 	aiff->freader.base_offset = startpos;
 

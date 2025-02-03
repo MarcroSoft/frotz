@@ -45,7 +45,7 @@ bool sf_IsAdaptive(int picture);
 #define MAX(x,y) ((x)>(y)) ? (x) : (y)
 #define MIN(x,y) ((x)<(y)) ? (x) : (y
 
-#ifdef WIN32
+#ifdef _WIN32
 #define HOMEDIR "USERPROFILE"
 #else
 #define HOMEDIR "HOME"
@@ -263,7 +263,7 @@ void sf_wpixel(int x, int y, zlong c);
 void sf_InitProfile(const char *fn);
 void sf_FinishProfile(void);
 
-#ifdef WIN32
+#ifdef _WIN32
 #define OS_PATHSEP ';'
 #define OS_DIRSEP '\\'
 #else
