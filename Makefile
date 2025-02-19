@@ -33,6 +33,11 @@ DOS_NO_BLORB ?= yes
 DOS_NO_GRAPHICS ?= yes
 DOS_NO_TRUECOLOUR ?= yes
 
+# Uncomment this to enable disk paging.  This makes sense only for
+# machines with extremely limited memory capacities.  This will cause
+# Frotz to swap in pages from disk to the Z-machine's read-only memory.
+DISK_PAGING ?= yes
+
 
 ##########################################################################
 # The configuration options below are intended mainly for older flavors
@@ -593,6 +598,10 @@ ifeq ($(wildcard $(COMMON_DEFINES)),)
 	@echo "#ifndef COMMON_DEFINES_H" > $@
 	@echo "#define COMMON_DEFINES_H" >> $@
 	@echo "#define RELEASE_NOTES \"$(RELEASE_NOTES)\"" >> $@
+
+ifeq ($(DISK_PAGING), yes)
+	@echo "#define DISK_PAGING" >> $@
+endif
 
 ifeq ($(EXPORT_TYPE), dos)
 	@echo "#define MSDOS_16BIT" >> $@
