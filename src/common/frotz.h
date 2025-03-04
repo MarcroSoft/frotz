@@ -580,6 +580,7 @@ extern zbyte *zmp;
 
 extern zbyte *pcp;
 extern zbyte *zmp;
+extern zbyte *zmp_static;
 
 #define lo(v)	(v & 0xff)
 

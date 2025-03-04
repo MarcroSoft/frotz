@@ -36,7 +36,7 @@ DOS_NO_TRUECOLOUR ?= yes
 # Uncomment this to enable disk paging.  This makes sense only for
 # machines with extremely limited memory capacities.  This will cause
 # Frotz to swap in pages from disk to the Z-machine's read-only memory.
-DISK_PAGING ?= yes
+#DISK_PAGING ?= yes
 
 
 ##########################################################################
