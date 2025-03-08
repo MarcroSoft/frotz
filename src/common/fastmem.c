@@ -92,7 +92,7 @@ void init_memory(void)
 	long size;
 	zword addr;
 	unsigned n;
-	int i, j;
+	int i;
 	char errorstring[26]; /* Don't reuse this. */
 
 #ifdef TOPS20

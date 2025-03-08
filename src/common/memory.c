@@ -1038,7 +1038,6 @@ enum story get_story_id(void)
 	for (i = 0, address = H_SERIAL; i < 6; i++)
 		LOW_BYTE(address, z_header.serial[i]);
 
-//	story_id = UNKNOWN;
 	for (i = 0; records[i].story_id != UNKNOWN; i++) {
 		if (z_header.release == records[i].release) {
 			for (j = 0; j < 6; j++) {
