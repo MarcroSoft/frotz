@@ -112,9 +112,13 @@ void os_fatal(const char *s, ...)
 	}
 
 	if (f_setup.ignore_errors) {
-		os_display_string((zchar *) "Continuing anyway...");
-		new_line();
-		new_line();
+		if (x_setup.x_active) {
+			os_display_string((zchar *) "Continuing anyway...");
+			new_line();
+			new_line();
+		}
+		fprintf(stderr, "Continuing anyway...");
+		return;
 	}
 
 	if (x_setup.x_active)
