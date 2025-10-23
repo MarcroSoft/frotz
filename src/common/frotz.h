@@ -47,7 +47,14 @@ void huge *zrealloc(void huge *p, long size, size_t old_size);
 
 #ifndef __UNIX_PORT_FILE
 #include <signal.h>
+
+#if __STDC_VERSION__ >= 199901L
+#include <stdbool.h>
+#define TRUE true
+#define FALSE false
+#else
 typedef int bool;
+#endif
 #endif /* __UNIX_PORT_FILE */
 
 
