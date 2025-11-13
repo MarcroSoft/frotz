@@ -50,8 +50,13 @@ void huge *zrealloc(void huge *p, long size, size_t old_size);
 
 #if __STDC_VERSION__ >= 199901L
 #include <stdbool.h>
+
+#ifndef TRUE
 #define TRUE true
+#endif
+#ifndef FALSE
 #define FALSE false
+#endif
 #else
 typedef int bool;
 #endif
@@ -906,7 +911,7 @@ void	os_init_sound(void);
 FILE	*os_load_story(void);
 void 	os_more_prompt(void);
 int  	os_peek_colour(void);
-int  	os_picture_data(int, int *, int *);
+bool  	os_picture_data(int, int *, int *);
 void 	os_prepare_sample(int);
 void 	os_process_arguments(int, char *[]);
 int	os_random_seed(void);
