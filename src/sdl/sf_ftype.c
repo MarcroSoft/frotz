@@ -298,7 +298,7 @@ static SFONT *loadftype(char *fname, int size, SFONT * like, int *err)
 } /* loadftype */
 
 
-#ifdef WIN32
+#ifdef _WIN32
 #define SYSFONTS "c:/windows/fonts"
 #else
 #define SYSFONTS "/usr/share/fonts/freetype"

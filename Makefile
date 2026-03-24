@@ -6,7 +6,7 @@
 #CC = clang
 
 # Enable compiler warnings. This is an absolute minimum.
-CFLAGS += -Wall -std=c99 -O3 #-Wextra
+CFLAGS += -Wall -std=gnu99 -O3 #-Wextra
 
 # Define your optimization flags.
 #
@@ -141,11 +141,8 @@ X11_LDFLAGS_DEF = -lXt -lX11 -lpng16 -ljpeg -lz -lm
 #########################################################################
 
 ifeq ($(OS),Windows_NT)
-WINDOWS_BUILD := 1
-CFLAGS += -DNO_STRNDUP
-ONLY_TARGET := dumb
+ONLY_TARGET := dumb sdl
 else
-WINDOWS_BUILD := 0
 ONLY_TARGET :=
 endif
 
@@ -159,8 +156,6 @@ endif
 # Determine what system we are on.
 RANLIB ?= $(shell "$(WHICH)" ranlib)
 AR ?= $(shell "$(WHICH)" ar)
-# For now, assume !windows == unix.
-OS_TYPE ?= unix
 UNAME_S := $(shell uname -s)
 
 ifeq ($(MAKECMDGOALS),tops20)
@@ -652,12 +647,12 @@ ifeq ($(EXPORT_TYPE), tops20)
 	@echo "#define NO_BLORB" >> $@
 else
 
-ifdef MACOS
-	@echo "#define MACOS" >> $@
+ifeq ($(OS),Windows_NT)
+	@echo "#define NO_STRNDUP" >> $@
 endif
 
-ifeq ($(OS_TYPE), unix)
-	@echo "#define UNIX" >> $@
+ifdef MACOS
+	@echo "#define MACOS" >> $@
 endif
 endif
 endif
